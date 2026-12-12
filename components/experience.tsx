@@ -17,9 +17,19 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
+    company: "Tinder",
+    role: "Software Engineer Intern",
+    period: "Jan 2027 - Apr 2027",
+    location: "Vancouver, BC",
+    tags: [{ emoji: "⚙️", label: "Core Infra" }],
+    logo: "/tinder-logo.svg",
+    logoFrameClassName: "rounded-2xl p-2.5 bg-linear-to-br from-[#e12650] to-[#b90d46]",
+    logoImageClassName: "object-contain brightness-0 invert",
+  },
+  {
     company: "Electronic Arts",
     role: "Software Engineer Intern",
-    period: "May 2026 - Present",
+    period: "May 2026 - Dec 2026",
     location: "Vancouver, BC",
     tags: [{ emoji: "⎈", label: "PI&E Game Server Hosting" }],
     logo: "/ea-logo-full.jpg",
@@ -123,22 +133,22 @@ export function Experience() {
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {experience.tags.map((tag) => (
-                        <Badge
-                          key={tag.label}
-                          variant="outline"
-                          className="gap-1.5 px-3 py-2 rounded-full border-border/60 text-foreground/85 bg-background/50 backdrop-blur supports-[backdrop-filter]:bg-background/40 whitespace-normal break-words max-w-[240px] sm:max-w-none"
-                        >
-                          <span className="text-[15px] leading-none">
-                            {tag.emoji}
-                          </span>
-                          <span className="text-[13.5px] leading-snug font-medium tracking-tight">
-                            {tag.label}
-                          </span>
-                        </Badge>
-                      ))}
-                    </div>
+                    {experience.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-2 pt-2">
+                        {experience.tags.map((tag) => (
+                          <Badge
+                            key={tag.label}
+                            variant="outline"
+                            className="gap-1.5 px-3 py-2 rounded-full border-border/60 text-foreground/85 bg-background/50 backdrop-blur supports-[backdrop-filter]:bg-background/40 whitespace-normal break-words max-w-[240px] sm:max-w-none"
+                          >
+                            <span className="text-[15px] leading-none">{tag.emoji}</span>
+                            <span className="text-[13.5px] leading-snug font-medium tracking-tight">
+                              {tag.label}
+                            </span>
+                          </Badge>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex-shrink-0">
@@ -147,7 +157,7 @@ export function Experience() {
                         className={`relative w-16 h-16 flex items-center justify-center overflow-hidden bg-background border border-border/40 shadow-sm
                           ${experience.logoFrameClassName}`}
                       >
-                        <div className={`relative w-full h-full`}>
+                        <div className="relative w-full h-full">
                           <Image
                             src={experience.logo}
                             alt={`${experience.company} logo`}

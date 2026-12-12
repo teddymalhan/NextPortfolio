@@ -36,16 +36,25 @@ export function Hero({ isResumeVisible, resumePath }: { isResumeVisible: boolean
           </h1>
 
           <p className="t-stagger-line t-stagger-line--2 text-foreground/90 text-2xl md:text-3xl mb-4 font-semibold drop-shadow-md">
-            I build <InstantHighlighter
-                highlightColor="rgb(0, 165, 41)"
-                className="text-white px-2 py-1 rounded font-bold"
-            >backend</InstantHighlighter> systems that{" "}
-            <InstantHighlighter
+            currently @{" "}
+            <span className="inline-flex items-center gap-1">
+              <Image
+                src="/tinder-logo.svg"
+                alt=""
+                width={20}
+                height={20}
+                className="w-5 h-5"
+                decoding="async"
+                unoptimized
+              />
+              <InstantHighlighter
                 highlightColor="rgb(255, 32, 39)"
                 className="text-white px-2 py-1 rounded font-bold"
-              > 
-                scale
+              >
+                tinder
               </InstantHighlighter>
+            </span>{" "}
+            btw
           </p>
 
           <p className="t-stagger-line t-stagger-line--3 text-foreground/90 text-2xl md:text-3xl mb-8 font-semibold drop-shadow-md">
